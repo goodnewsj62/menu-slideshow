@@ -20,11 +20,11 @@ const HTMLFlipBook = dynamic(() => import("react-pageflip"), {
 
 const PAGE_ASPECT_RATIO = 600 / 800;
 const VIEWPORT_MARGIN = 8;
-const VIEWPORT_MARGIN_MOBILE = 4;
+const VIEWPORT_MARGIN_MOBILE = 0;
 const MIN_PAGE_WIDTH = 280;
 const MIN_PAGE_WIDTH_MOBILE = 260;
 const MIN_PAGE_HEIGHT = 380;
-const MIN_PAGE_HEIGHT_MOBILE = 320;
+const MIN_PAGE_HEIGHT_MOBILE = 480;
 
 export type FlipBookDimensions = {
   width: number;
@@ -64,13 +64,8 @@ function computeFlipBookDimensions(
   let pageHeight: number;
 
   if (isMobile) {
+    pageHeight = Math.max(minPageHeight, Math.floor(availableHeight));
     pageWidth = Math.max(minPageWidth, Math.floor(availableWidth));
-    pageHeight = Math.floor(pageWidth / PAGE_ASPECT_RATIO);
-
-    if (pageHeight > availableHeight) {
-      pageHeight = Math.max(minPageHeight, Math.floor(availableHeight));
-      pageWidth = Math.floor(pageHeight * PAGE_ASPECT_RATIO);
-    }
   } else {
     pageHeight = Math.max(minPageHeight, Math.floor(availableHeight));
     pageWidth = Math.floor(pageHeight * PAGE_ASPECT_RATIO);

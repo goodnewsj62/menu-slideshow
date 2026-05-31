@@ -24,7 +24,7 @@ export function TextRow({
   return (
     <div
       className={cn(
-        "flex w-full items-start gap-2 sm:gap-3",
+        "flex w-full items-start gap-1.5 md:gap-3",
         className,
         primaryColorClass == "dark" ? "text-primary" : "text-secondary",
       )}
@@ -32,7 +32,7 @@ export function TextRow({
       {index && (
         <span
           className={cn(
-            "shrink-0 pt-1.5 font-italiana text-base leading-none sm:pt-2 sm:text-lg",
+            "shrink-0 pt-1 font-italiana text-sm leading-none md:pt-2 md:text-lg",
             secondaryColorClass,
           )}
         >
@@ -46,8 +46,8 @@ export function TextRow({
             className={cn(
               "shrink-0 leading-none font-quote font-medium",
               variant == "large"
-                ? "text-xl sm:text-3xl"
-                : "text-base sm:text-2xl",
+                ? "text-lg md:text-3xl"
+                : "text-sm md:text-2xl",
             )}
           >
             {title}
@@ -55,7 +55,7 @@ export function TextRow({
 
           <span
             aria-hidden
-            className="mx-1.5 min-w-4 flex-1 translate-y-[-0.15em] bg-repeat-x bg-center sm:mx-4 sm:min-w-6"
+            className="mx-1 min-w-3 flex-1 translate-y-[-0.15em] bg-repeat-x bg-center md:mx-4 md:min-w-6"
             style={{
               height: "2px",
               backgroundImage: `radial-gradient(circle, var(${primaryColorClass == "dark" ? "--primary" : "--secondary"}) 1px, transparent 1px)`,
@@ -65,7 +65,7 @@ export function TextRow({
 
           <span
             className={cn(
-              "shrink-0 font-italiana text-base leading-none sm:text-lg",
+              "shrink-0 font-italiana text-sm leading-none md:text-lg",
               secondaryColorClass,
             )}
           >
@@ -76,12 +76,14 @@ export function TextRow({
         {subtitle ? (
           <p
             className={cn(
-              "w-fit font-sans text-[0.6875rem] leading-snug sm:text-xs sm:leading-none",
+              "w-fit font-sans text-[0.625rem] leading-snug md:text-xs md:leading-none",
               primaryColorClass == "dark"
                 ? "text-primary/45"
                 : "text-secondary/45",
 
-              variant == "large" ? "mt-2 ml-0.5 sm:mt-3 sm:ml-1" : "mt-1.5 sm:mt-2",
+              variant == "large"
+                ? "mt-1 ml-0.5 md:mt-3 md:ml-1"
+                : "mt-1 md:mt-2",
             )}
           >
             {subtitle}

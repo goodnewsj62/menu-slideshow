@@ -45,7 +45,7 @@ export function MenuExperience({ children }: MenuExperienceProps) {
       {flipbookReady && (
         <div
           className={cn(
-            "fixed inset-0 z-10 flex items-center justify-center overflow-hidden p-1 sm:p-2",
+            "fixed inset-0 z-10 flex items-center justify-center overflow-hidden p-0 md:p-2",
             revealed ? "pointer-events-auto" : "pointer-events-none",
           )}
           aria-hidden={!revealed}

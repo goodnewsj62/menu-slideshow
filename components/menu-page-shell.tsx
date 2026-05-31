@@ -16,7 +16,7 @@ export function MenuPageShell({
     <section className={cn("h-full overflow-hidden", backgroundClassName)}>
       <Container
         className={cn(
-          "flex h-full flex-col justify-center overflow-x-hidden overflow-y-auto px-4 py-5 sm:overflow-hidden sm:px-8 sm:py-8 md:px-12 md:py-10 lg:py-12",
+          "flex h-full flex-col justify-center overflow-x-hidden overflow-y-auto px-3 py-4 sm:px-4 sm:py-5 md:overflow-hidden md:px-8 md:py-8 lg:px-12 lg:py-10 xl:py-12",
           className,
         )}
       >
