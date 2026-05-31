@@ -61,10 +61,7 @@ export function MenuExperience({ children }: MenuExperienceProps) {
           revealed ? "pointer-events-none opacity-0" : "opacity-100",
         )}
       >
-        <CoverLanding
-          onViewMenu={handleViewMenu}
-          ready={flipbookReady}
-        />
+        <CoverLanding onViewMenu={handleViewMenu} ready={flipbookReady} />
       </div>
     </div>
   );

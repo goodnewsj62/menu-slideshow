@@ -5,9 +5,7 @@ import { forwardRef, useEffect, useState, type ReactNode } from "react";
 
 const HTMLFlipBook = dynamic(() => import("react-pageflip"), {
   ssr: false,
-  loading: () => (
-    <div className="h-full w-full bg-[#2d3e2d]" aria-hidden />
-  ),
+  loading: () => <div className="h-full w-full bg-[#2d3e2d]" aria-hidden />,
 });
 
 const PAGE_ASPECT_RATIO = 600 / 800;
@@ -49,7 +47,10 @@ function computeFlipBookDimensions(
 
   if (pageWidth * 2 > availableWidth) {
     pageWidth = Math.max(MIN_PAGE_WIDTH, Math.floor(availableWidth / 2));
-    pageHeight = Math.max(MIN_PAGE_HEIGHT, Math.floor(pageWidth / PAGE_ASPECT_RATIO));
+    pageHeight = Math.max(
+      MIN_PAGE_HEIGHT,
+      Math.floor(pageWidth / PAGE_ASPECT_RATIO),
+    );
   }
 
   return {

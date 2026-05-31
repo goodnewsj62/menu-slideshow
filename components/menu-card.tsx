@@ -14,6 +14,7 @@ type MenuCardContentProps = {
   title: string;
   description?: string;
   items: MenuCardItem[];
+  secondaryItems?: MenuCardItem[];
   primaryColorClass?: "light" | "dark";
   secondaryColorClass?: string;
   backgroundClassName?: string;
@@ -33,23 +34,29 @@ type MenuCardImagesProps = {
 
 export function MenuCardImages({ images, className }: MenuCardImagesProps) {
   const sources = Array.isArray(images) ? images : [images];
+  const isSingle = sources.length === 1;
 
   return (
-    <div className={cn("flex h-full w-full flex-col gap-3", className)}>
+    <div
+      className={cn(
+        "flex h-full min-h-0 w-full flex-col gap-2.5 sm:gap-3",
+        className,
+      )}
+    >
       {sources.map((src, index) => (
         <div
           key={`${src}-${index}`}
           className={cn(
-            "relative w-full overflow-hidden",
-            index === 0 ? "flex-1" : "h-[45%]",
+            "relative min-h-0 w-full overflow-hidden",
+            isSingle ? "h-full flex-1" : index === 0 ? "flex-[3]" : "flex-[2]",
           )}
         >
           <Image
             src={src}
             alt=""
             fill
-            sizes="(max-width: 1024px) 100vw, 28rem"
-            className="h-full object-cover"
+            sizes="(max-width: 1024px) 100vw, 36rem"
+            className="object-cover"
           />
         </div>
       ))}
@@ -119,7 +126,7 @@ function MenuCardList({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col gap-7", className)}>
+    <div className={cn("flex flex-col gap-4", className)}>
       {items.map((item) => (
         <TextRow
           key={`${item.title}-${item.page}`}
@@ -134,16 +141,19 @@ function MenuCardList({
   );
 }
 
+type MenuCardContentPropsWithColumns = MenuCardContentProps;
+
 export function MenuCardContent({
   label,
   title,
   description,
   items,
+  secondaryItems,
   primaryColorClass = "dark",
   secondaryColorClass = "text-gold-highlight",
   backgroundClassName = "bg-secondary",
   className,
-}: MenuCardContentProps) {
+}: MenuCardContentPropsWithColumns) {
   return (
     <MenuPageShell
       backgroundClassName={backgroundClassName}
@@ -156,11 +166,28 @@ export function MenuCardContent({
         primaryColorClass={primaryColorClass}
         secondaryColorClass={secondaryColorClass}
       />
-      <MenuCardList
-        items={items}
-        primaryColorClass={primaryColorClass}
-        secondaryColorClass={secondaryColorClass}
-      />
+      {secondaryItems ? (
+        <div className="grid min-h-0 flex-1 grid-cols-2 gap-x-5 sm:gap-x-8">
+          <MenuCardList
+            items={items}
+            primaryColorClass={primaryColorClass}
+            secondaryColorClass={secondaryColorClass}
+            className="gap-3"
+          />
+          <MenuCardList
+            items={secondaryItems}
+            primaryColorClass={primaryColorClass}
+            secondaryColorClass={secondaryColorClass}
+            className="gap-3"
+          />
+        </div>
+      ) : (
+        <MenuCardList
+          items={items}
+          primaryColorClass={primaryColorClass}
+          secondaryColorClass={secondaryColorClass}
+        />
+      )}
     </MenuPageShell>
   );
 }
@@ -173,10 +200,13 @@ export function MenuCardImagesPage({
   return (
     <MenuPageShell
       backgroundClassName={backgroundClassName}
-      className={className}
+      className={cn("justify-stretch px-5 py-8 sm:px-8 sm:py-10", className)}
     >
-      <div className="flex h-full w-full flex-col">
-        <MenuCardImages images={images} className="mx-auto h-full max-w-md" />
+      <div className="flex h-full min-h-0 w-full flex-col">
+        <MenuCardImages
+          images={images}
+          className="mx-auto h-full w-full max-w-lg sm:max-w-xl"
+        />
       </div>
     </MenuPageShell>
   );
