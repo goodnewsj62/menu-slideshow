@@ -1,22 +1,14 @@
 "use client";
 
-import { MENU_IMAGE_BREAKPOINT, useShowMenuImages } from "@/hooks/use-show-menu-images";
 import dynamic from "next/dynamic";
-import {
-  Children,
-  forwardRef,
-  isValidElement,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactElement,
-  type ReactNode,
-} from "react";
+import { forwardRef, useEffect, useState, type ReactNode } from "react";
 
 const HTMLFlipBook = dynamic(() => import("react-pageflip"), {
   ssr: false,
   loading: () => <div className="h-full w-full bg-[#2d3e2d]" aria-hidden />,
 });
+
+export const MOBILE_BREAKPOINT = 768;
 
 const PAGE_ASPECT_RATIO = 600 / 800;
 const VIEWPORT_MARGIN = 8;
@@ -52,7 +44,7 @@ function computeFlipBookDimensions(
   viewportWidth: number,
   viewportHeight: number,
 ): FlipBookDimensions {
-  const isMobile = viewportWidth < MENU_IMAGE_BREAKPOINT;
+  const isMobile = viewportWidth < MOBILE_BREAKPOINT;
   const margin = isMobile ? VIEWPORT_MARGIN_MOBILE : VIEWPORT_MARGIN;
   const minPageWidth = isMobile ? MIN_PAGE_WIDTH_MOBILE : MIN_PAGE_WIDTH;
   const minPageHeight = isMobile ? MIN_PAGE_HEIGHT_MOBILE : MIN_PAGE_HEIGHT;
@@ -149,41 +141,17 @@ export const FlipPage = forwardRef<
   );
 });
 
-function isImageFlipPage(child: ReactElement): boolean {
-  return (child.props as { imagePage?: boolean }).imagePage === true;
-}
-
-function buildBookPages(children: ReactNode, showImages: boolean): ReactNode[] {
-  return Children.toArray(children).flatMap((child) => {
-    if (!isValidElement(child)) {
-      return [];
-    }
-
-    if (isImageFlipPage(child) && !showImages) {
-      return [];
-    }
-
-    return [child];
-  });
-}
-
 type MenuFlipBookProps = {
   children: ReactNode;
 };
 
 export function MenuFlipBook({ children }: MenuFlipBookProps) {
-  const showImages = useShowMenuImages();
   const { width, height, minWidth, maxWidth, minHeight, maxHeight } =
     useFlipBookDimensions();
-  const bookPages = useMemo(
-    () => buildBookPages(children, showImages),
-    [children, showImages],
-  );
 
   return (
     <div className="flex h-full w-full items-center justify-center overflow-hidden">
       <HTMLFlipBook
-        key={showImages ? "menu-with-images" : "menu-mobile"}
         className="flip-book"
         style={{}}
         startPage={0}
@@ -208,7 +176,7 @@ export function MenuFlipBook({ children }: MenuFlipBookProps) {
         showPageCorners
         disableFlipByClick={false}
       >
-        {bookPages}
+        {children}
       </HTMLFlipBook>
     </div>
   );
