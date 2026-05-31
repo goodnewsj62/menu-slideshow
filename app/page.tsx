@@ -1,65 +1,208 @@
-import Image from "next/image";
+import { Cover } from "@/components/cover";
+import {
+  IntroductionContents,
+  IntroductionWelcome,
+} from "@/components/introduction";
+import { FlipPage, MenuFlipBook } from "@/components/menu-flip-book";
+import { MenuCardContent, MenuCardImagesPage } from "@/components/menu-card";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <MenuFlipBook>
+      <FlipPage>
+        <Cover />
+      </FlipPage>
+
+      <FlipPage>
+        <IntroductionWelcome />
+      </FlipPage>
+
+      <FlipPage>
+        <IntroductionContents />
+      </FlipPage>
+
+      <FlipPage>
+        <MenuCardContent
+          title="Rice & Pastas"
+          description="A selection of Thai/Nigerian finest grains and pastas, served in sizable portions."
+          backgroundClassName="bg-secondary"
+          primaryColorClass="dark"
+          secondaryColorClass="text-gold-highlight"
+          items={[
+            {
+              title: "White Rice",
+              subtitle:
+                "Steamed Rice, fluffy and light, served with a hint of sea salt",
+              page: "8",
+            },
+            {
+              title: "Coconut Rice",
+              subtitle: "Coconut-infused rice with a subtle tropical aroma",
+              page: "9",
+            },
+            {
+              title: "Jollof Rice",
+              subtitle: "Jollof rice with chicken",
+              page: "22",
+            },
+            {
+              title: "Fried Rice",
+              subtitle: "Nigerian fried rice",
+              page: "20",
+            },
+            {
+              title: "Spaghetti",
+              subtitle: "Traditional spaghetti with a Nigerian twist",
+              page: "18",
+            },
+            {
+              title: "Rice & Beans",
+              subtitle: "Classic Nigerian rice and beans combination",
+              page: "19",
+            },
+            {
+              title: "Abacha",
+              subtitle: "African salad with fish and spices",
+              page: "20",
+            },
+            {
+              title: "Chinese Rice",
+              subtitle: "A unique blend of Chinese and Nigerian flavors",
+              page: "25",
+            },
+          ]}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </FlipPage>
+
+      <FlipPage>
+        <MenuCardImagesPage
+          images={["/jollof.jpg", "/spag.jpg"]}
+          backgroundClassName="bg-secondary"
+        />
+      </FlipPage>
+
+      <FlipPage>
+        <MenuCardImagesPage
+          images={["/eba.jpg", "/amala.jpg"]}
+          backgroundClassName="bg-primary"
+        />
+      </FlipPage>
+
+      <FlipPage>
+        <MenuCardContent
+          title="Swallow"
+          description="A taste of Nigeria: expertly prepared Eba, pounded yam, and semovita."
+          backgroundClassName="bg-primary"
+          primaryColorClass="light"
+          secondaryColorClass="text-secondary/90"
+          items={[
+            {
+              title: "Oat meal",
+              subtitle: "A warm, hearty bowl of smooth oats, lightly seasoned",
+              page: "15",
+            },
+            {
+              title: "Eba",
+              subtitle: "A traditional Nigerian swallow made from garri",
+              page: "12",
+            },
+            {
+              title: "Wheat",
+              subtitle:
+                "Soft, pliable wheat swallow, perfect for pairing with soups",
+              page: "12",
+            },
+            {
+              title: "Semovita",
+              subtitle: "Smooth semovita, a popular Nigerian swallow",
+              page: "12",
+            },
+            {
+              title: "Pounded Yam",
+              subtitle: "Classic Nigerian swallow, soft and stretchy",
+              page: "20",
+            },
+            {
+              title: "Amala",
+              subtitle: "Dark, earthy amala made from yam flour",
+              page: "20",
+            },
+          ]}
+        />
+      </FlipPage>
+
+      <FlipPage>
+        <MenuCardContent
+          title="Grills & Combos"
+          backgroundClassName="bg-orange-bg"
+          primaryColorClass="light"
+          secondaryColorClass="text-secondary/90"
+          items={[
+            {
+              title: "Grilled Croaker Fish",
+              subtitle: "Large whole croaker, flame-grilled with spices",
+              page: "45",
+            },
+            {
+              title: "Grilled Tilapia",
+              subtitle: "Generous whole tilapia, grilled to perfection",
+              page: "25",
+            },
+            {
+              title: "Grilled Chicken (Half)",
+              subtitle: "Perfectly charred half chicken with bold seasoning",
+              page: "20",
+            },
+            {
+              title: "Grilled Chicken (Full)",
+              subtitle: "Full flame-grilled chicken, great for sharing",
+              page: "35",
+            },
+            {
+              title: "Grilled Turkey",
+              subtitle: "Smoky, flame-grilled turkey with rich flavor",
+              page: "35",
+            },
+            {
+              title: "Asun",
+              subtitle: "Spicy, peppered goat meat grilled and chopped",
+              page: "35",
+            },
+            {
+              title: "Boiled Unripe Plaintain/Vegetable Sauce",
+              subtitle: "Boiled unripe plantain with rich vegetable sauce",
+              page: "20",
+            },
+            {
+              title: "Boiled Yam/Vegetable Sauce",
+              subtitle: "Soft boiled yam with a hearty vegetable sauce",
+              page: "20",
+            },
+            {
+              title: "Boiled Sweet Potato/Veg Sauce",
+              subtitle: "Sweet potato with vegetable sauce",
+              page: "21",
+            },
+            {
+              title: "Boiled Irish Potato Coleslaw",
+              subtitle: "Irish potato with fresh coleslaw",
+              page: "20",
+            },
+            {
+              title: "Fried Plantain with Vegetable Sauce",
+              subtitle: "Fried plantain with vegetable sauce",
+              page: "21",
+            },
+          ]}
+        />
+      </FlipPage>
+
+      <FlipPage>
+        <MenuCardImagesPage
+          images="/bean-nd-plantain.jpg"
+          backgroundClassName="bg-orange-bg"
+        />
+      </FlipPage>
+    </MenuFlipBook>
   );
 }
