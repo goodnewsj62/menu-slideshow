@@ -24,7 +24,7 @@ export function TextRow({
   return (
     <div
       className={cn(
-        "flex w-full items-start gap-3 text-primary",
+        "flex w-full items-start gap-2 sm:gap-3",
         className,
         primaryColorClass == "dark" ? "text-primary" : "text-secondary",
       )}
@@ -32,7 +32,7 @@ export function TextRow({
       {index && (
         <span
           className={cn(
-            "shrink-0 pt-2 font-italiana text-lg leading-none",
+            "shrink-0 pt-1.5 font-italiana text-base leading-none sm:pt-2 sm:text-lg",
             secondaryColorClass,
           )}
         >
@@ -45,7 +45,9 @@ export function TextRow({
           <span
             className={cn(
               "shrink-0 leading-none font-quote font-medium",
-              variant == "large" ? "text-3xl" : "text-2xl",
+              variant == "large"
+                ? "text-xl sm:text-3xl"
+                : "text-base sm:text-2xl",
             )}
           >
             {title}
@@ -53,7 +55,7 @@ export function TextRow({
 
           <span
             aria-hidden
-            className="mx-4 min-w-6 flex-1 translate-y-[-0.15em] bg-repeat-x bg-center"
+            className="mx-1.5 min-w-4 flex-1 translate-y-[-0.15em] bg-repeat-x bg-center sm:mx-4 sm:min-w-6"
             style={{
               height: "2px",
               backgroundImage: `radial-gradient(circle, var(${primaryColorClass == "dark" ? "--primary" : "--secondary"}) 1px, transparent 1px)`,
@@ -63,7 +65,7 @@ export function TextRow({
 
           <span
             className={cn(
-              "shrink-0 font-italiana text-lg leading-none text-gold-highlight",
+              "shrink-0 font-italiana text-base leading-none sm:text-lg",
               secondaryColorClass,
             )}
           >
@@ -74,12 +76,12 @@ export function TextRow({
         {subtitle ? (
           <p
             className={cn(
-              "font-sans text-xs leading-none w-fit",
+              "w-fit font-sans text-[0.6875rem] leading-snug sm:text-xs sm:leading-none",
               primaryColorClass == "dark"
                 ? "text-primary/45"
                 : "text-secondary/45",
 
-              variant == "large" ? "mt-3 ml-1" : "mt-2",
+              variant == "large" ? "mt-2 ml-0.5 sm:mt-3 sm:ml-1" : "mt-1.5 sm:mt-2",
             )}
           >
             {subtitle}

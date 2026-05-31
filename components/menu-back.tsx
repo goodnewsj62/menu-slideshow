@@ -16,8 +16,8 @@ export function MenuBack() {
         aria-hidden
       />
 
-      <Container className="relative flex h-full flex-col items-center justify-center px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
-        <div className="flex w-full max-w-2xl flex-col items-center gap-7 text-center sm:gap-9 lg:gap-11">
+      <Container className="relative flex h-full flex-col items-center justify-center px-3 py-8 sm:px-5 sm:py-10 md:px-8 md:py-12 lg:py-14">
+        <div className="flex w-full max-w-2xl flex-col items-center gap-5 text-center sm:gap-7 md:gap-9 lg:gap-11">
           <div className="flex flex-col items-center gap-4 sm:gap-5">
             <Image
               src="/logo.png"

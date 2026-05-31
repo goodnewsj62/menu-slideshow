@@ -76,14 +76,18 @@ export default function Home() {
         />
       </FlipPage>
 
-      <MenuCardImagesPage
-        images={["/jollof.jpg", "/spag.jpg"]}
-        backgroundClassName="bg-secondary"
-      />
-      <MenuCardImagesPage
-        images={["/soup-1.jpg", "/soup-2.jpg"]}
-        backgroundClassName="bg-secondary"
-      />
+      <FlipPage imagePage>
+        <MenuCardImagesPage
+          images={["/jollof.jpg", "/spag.jpg"]}
+          backgroundClassName="bg-secondary"
+        />
+      </FlipPage>
+      <FlipPage imagePage>
+        <MenuCardImagesPage
+          images={["/soup-1.jpg", "/soup-2.jpg"]}
+          backgroundClassName="bg-secondary"
+        />
+      </FlipPage>
       <FlipPage>
         <MenuCardContent
           title="Soups"
@@ -162,10 +166,12 @@ export default function Home() {
         />
       </FlipPage>
 
-      <MenuCardImagesPage
-        images={["/eba.jpg", "/amala.jpg"]}
-        backgroundClassName="bg-primary"
-      />
+      <FlipPage imagePage>
+        <MenuCardImagesPage
+          images={["/eba.jpg", "/amala.jpg"]}
+          backgroundClassName="bg-primary"
+        />
+      </FlipPage>
 
       <FlipPage>
         <MenuCardContent
@@ -283,10 +289,12 @@ export default function Home() {
           ]}
         />
       </FlipPage>
-      <MenuCardImagesPage
-        images="/chicken.jpg"
-        backgroundClassName="bg-secondary"
-      />
+      <FlipPage imagePage>
+        <MenuCardImagesPage
+          images="/chicken.jpg"
+          backgroundClassName="bg-secondary"
+        />
+      </FlipPage>
 
       <FlipPage>
         <MenuCardContent
@@ -338,10 +346,12 @@ export default function Home() {
         />
       </FlipPage>
 
-      <MenuCardImagesPage
-        images={["/nkwobi.jpg", "/abacha-oyibo.jpg"]}
-        backgroundClassName="bg-primary"
-      />
+      <FlipPage imagePage>
+        <MenuCardImagesPage
+          images={["/nkwobi.jpg", "/abacha-oyibo.jpg"]}
+          backgroundClassName="bg-primary"
+        />
+      </FlipPage>
       <FlipPage>
         <MenuCardContent
           title="Grills & Combos"
@@ -408,10 +418,12 @@ export default function Home() {
         />
       </FlipPage>
 
-      <MenuCardImagesPage
-        images="/bean-nd-plantain.jpg"
-        backgroundClassName="bg-orange-bg"
-      />
+      <FlipPage imagePage>
+        <MenuCardImagesPage
+          images="/bean-nd-plantain.jpg"
+          backgroundClassName="bg-orange-bg"
+        />
+      </FlipPage>
       <FlipPage>
         <MenuCardContent
           title="Extras"
@@ -489,10 +501,12 @@ export default function Home() {
         />
       </FlipPage>
 
-      <MenuCardImagesPage
-        images="/spag.jpg"
-        backgroundClassName="bg-secondary"
-      />
+      <FlipPage imagePage>
+        <MenuCardImagesPage
+          images="/spag.jpg"
+          backgroundClassName="bg-secondary"
+        />
+      </FlipPage>
       <FlipPage>
         <MenuCardContent
           title="Drinks"
@@ -562,10 +576,12 @@ export default function Home() {
         />
       </FlipPage>
 
-      <MenuCardImagesPage
-        images="/wine.jpg"
-        backgroundClassName="bg-orange-bg"
-      />
+      <FlipPage imagePage>
+        <MenuCardImagesPage
+          images="/wine.jpg"
+          backgroundClassName="bg-orange-bg"
+        />
+      </FlipPage>
 
       <FlipPage>
         <MenuBack />

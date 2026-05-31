@@ -74,16 +74,16 @@ export function IntroductionWelcome() {
             className="mb-10 w-40"
           />
 
-          <p className="font-cover-label text-[11px] font-normal uppercase tracking-[0.45em] text-gold-highlight">
+          <p className="font-cover-label text-[9px] font-normal uppercase tracking-[0.32em] text-gold-highlight sm:text-[11px] sm:tracking-[0.45em]">
             WELCOME TO MESS-1
           </p>
 
-          <h2 className="mt-6 font-italiana text-[clamp(2.5rem,5vw,4.6rem)] leading-none text-primary">
+          <h2 className="mt-4 font-italiana text-[clamp(1.75rem,7vw,4.6rem)] leading-none text-primary sm:mt-6">
             Flavors of West Africa
           </h2>
         </div>
 
-        <p className="mt-8 w-full max-w-lg font-quote text-lg italic leading-[1.7] text-primary/80 lg:w-[calc(100%+2.5rem)] lg:max-w-none">
+        <p className="mt-5 w-full max-w-lg font-quote text-base italic leading-[1.6] text-primary/80 sm:mt-8 sm:text-lg sm:leading-[1.7] lg:w-[calc(100%+2.5rem)] lg:max-w-none">
           Our kitchen is helmed by Chef Nduka Nwankwo, drawing inspiration from
           his grandmother&apos;s cherished recipes passed down through
           generations in Lagos. Each dish celebrates the season&apos;s bounty,
@@ -91,7 +91,7 @@ export function IntroductionWelcome() {
           and a curated selection of spices.
         </p>
 
-        <div className="mt-14 grid w-full max-w-sm grid-cols-3 gap-6 lg:w-[calc(100%+2.5rem)] lg:max-w-none">
+        <div className="mt-8 grid w-full max-w-sm grid-cols-3 gap-4 sm:mt-14 sm:gap-6 lg:w-[calc(100%+2.5rem)] lg:max-w-none">
           {HIGHLIGHTS.map((item) => (
             <div
               key={item.top}
@@ -115,11 +115,11 @@ export function IntroductionContents() {
   return (
     <MenuPageShell backgroundClassName="bg-secondary">
       <div className="mx-auto flex w-full max-w-lg flex-col">
-        <p className="mb-10 font-cover-label text-[11px] font-normal uppercase tracking-[0.45em] text-gold-highlight">
+        <p className="mb-6 font-cover-label text-[9px] font-normal uppercase tracking-[0.32em] text-gold-highlight sm:mb-10 sm:text-[11px] sm:tracking-[0.45em]">
           INDICE — CONTENTS
         </p>
 
-        <div className="flex flex-col gap-7">
+        <div className="flex flex-col gap-4 sm:gap-7">
           {MENU_ITEMS.map((item) => (
             <TextRow
               key={item.page}

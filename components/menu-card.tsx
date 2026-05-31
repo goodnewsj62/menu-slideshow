@@ -79,10 +79,10 @@ function MenuCardHeader({
   | "secondaryColorClass"
 >) {
   return (
-    <div className="mb-10 max-w-xl">
+    <div className="mb-5 max-w-xl sm:mb-8 md:mb-10">
       <p
         className={cn(
-          "font-cover-label text-[11px] font-normal uppercase tracking-[0.35em]",
+          "font-cover-label text-[9px] font-normal uppercase tracking-[0.28em] sm:text-[11px] sm:tracking-[0.35em]",
           secondaryColorClass,
         )}
       >
@@ -91,7 +91,7 @@ function MenuCardHeader({
 
       <h2
         className={cn(
-          "mt-4 font-italiana text-[clamp(2.75rem,5vw,5rem)] leading-none",
+          "mt-2 font-italiana text-[clamp(1.75rem,7vw,5rem)] leading-none sm:mt-4",
           primaryColorClass === "dark" ? "text-primary" : "text-secondary",
         )}
       >
@@ -101,7 +101,7 @@ function MenuCardHeader({
       {description ? (
         <p
           className={cn(
-            "mt-4 max-w-md font-quote text-lg italic leading-[1.65]",
+            "mt-2 max-w-md font-quote text-sm italic leading-[1.55] sm:mt-4 sm:text-lg sm:leading-[1.65]",
             primaryColorClass === "dark"
               ? "text-primary/70"
               : "text-secondary/75",
@@ -126,7 +126,7 @@ function MenuCardList({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col gap-4", className)}>
+    <div className={cn("flex flex-col gap-2.5 sm:gap-4", className)}>
       {items.map((item) => (
         <TextRow
           key={`${item.title}-${item.page}`}
@@ -167,18 +167,18 @@ export function MenuCardContent({
         secondaryColorClass={secondaryColorClass}
       />
       {secondaryItems ? (
-        <div className="grid min-h-0 flex-1 grid-cols-2 gap-x-5 sm:gap-x-8">
+        <div className="grid min-h-0 flex-1 grid-cols-2 gap-x-3 sm:gap-x-5 md:gap-x-8">
           <MenuCardList
             items={items}
             primaryColorClass={primaryColorClass}
             secondaryColorClass={secondaryColorClass}
-            className="gap-3"
+            className="gap-2 sm:gap-3"
           />
           <MenuCardList
             items={secondaryItems}
             primaryColorClass={primaryColorClass}
             secondaryColorClass={secondaryColorClass}
-            className="gap-3"
+            className="gap-2 sm:gap-3"
           />
         </div>
       ) : (
