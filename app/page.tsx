@@ -3,12 +3,13 @@ import {
   IntroductionContents,
   IntroductionWelcome,
 } from "@/components/introduction";
-import { FlipPage, MenuFlipBook } from "@/components/menu-flip-book";
+import { FlipPage } from "@/components/menu-flip-book";
+import { MenuExperience } from "@/components/menu-experience";
 import { MenuCardContent, MenuCardImagesPage } from "@/components/menu-card";
 
 export default function Home() {
   return (
-    <MenuFlipBook>
+    <MenuExperience>
       <FlipPage>
         <Cover />
       </FlipPage>
@@ -203,6 +204,6 @@ export default function Home() {
           backgroundClassName="bg-orange-bg"
         />
       </FlipPage>
-    </MenuFlipBook>
+    </MenuExperience>
   );
 }

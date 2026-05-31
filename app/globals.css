@@ -46,6 +46,12 @@ body {
   color: var(--foreground);
 }
 
+html.menu-locked,
+body.menu-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
 .flip-book {
   margin: 0 auto;
 }

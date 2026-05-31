@@ -13,10 +13,10 @@ export function MenuPageShell({
   children,
 }: MenuPageShellProps) {
   return (
-    <section className={cn("h-full", backgroundClassName)}>
+    <section className={cn("h-full overflow-hidden", backgroundClassName)}>
       <Container
         className={cn(
-          "flex h-full flex-col justify-center px-8 py-14 sm:px-12 lg:py-20",
+          "flex h-full flex-col justify-center overflow-hidden px-8 py-8 sm:px-12 sm:py-10 lg:py-12",
           className,
         )}
       >
